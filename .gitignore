@@ -1,0 +1,20 @@
+.venv/
+output/
+__pycache__/
+.DS_Store
+*.asv
+*.egg-info/
+
+# Processed data is deposited on Zenodo, not stored in git (see data/README.md).
+data/*
+!data/README.md
+
+# Figures and tables are regenerated into output/; datasets are not stored in git.
+*.pdf
+*.csv
+!figures/FIGURE_MAP.csv
+!matlab_pipeline/*.csv
+*.mat
+!matlab_pipeline/RFAnalysis/templates.mat
+!matlab_pipeline/chirps/chirp_waveform.mat
+!matlab_pipeline/colormapsavefile.mat

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iglon5-retina-analysis"
+version = "0.1.0"
+description = "Analysis and figure code for the Iglon5 retina study"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy==2.5.4",
+    "scipy==1.18.1",
+    "pandas==3.0.6",
+    "matplotlib==3.11.2",
+    "statsmodels==0.14.6",       # mixed models: RGC and SAC imaging figures
+]
+
+[project.optional-dependencies]
+# raw: only to rebuild datasets from raw files (sac_patch_clamp/build_dataset.py: pyabf, morphology/build_dataset.py: opencv)
+raw = ["pyabf==2.3.8", "opencv-python-headless==5.0.0.93"]
+
+[tool.setuptools]
+packages = ["common"]

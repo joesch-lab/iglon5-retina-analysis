@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it together with the paper it accompanies and cite the pipeline paper below."
+title: "iglon5-retina-analysis: analysis code for the Iglon5 retina study"
+type: software
+# TODO before release: add all authors, the paper reference (preferred-citation), the version and the Zenodo DOI.
+authors:
+  - family-names: Quiroli
+    given-names: Eleonora
+repository-code: "https://github.com/elequiroli/iglon5-retina-analysis"
+license: MIT
+
+
+references:
+  - type: article
+    title: "Panoramic visual statistics shape retina-wide organization of receptive fields"
+    authors:
+      - family-names: Gupta
+        given-names: Divyansh
+      - family-names: Młynarski
+        given-names: Wiktor
+      - family-names: Sumser
+        given-names: Anton
+      - family-names: Symonova
+        given-names: Olga
+      - family-names: Svatoň
+        given-names: Jan
+      - family-names: Joesch
+        given-names: Maximilian
+    journal: "Nature Neuroscience"
+    volume: 26
+    issue: 4
+    start: 606
+    end: 614
+    year: 2023
+    doi: "10.1038/s41593-023-01280-0"
+    notes: "Receptive-field mapping and Gaussian-fit pipeline (joesch-lab/retina-analysis, joesch-lab/panoramic-retina)."
