@@ -258,7 +258,7 @@ maximum = max(std_map, [], 'all');
 sizes = size(std_map); [miy, mic] = ind2sub(sizes(2:end), lini);
 rf_pos = [mix, miy, mic];
 for c = 1:size(filter_n, 3)
-    %TODO: maybe pad with mean of each latency
+    
     filter_padded = padarray(filter_n, [floor(rf_size/2), floor(rf_size/2)],mean(filter_n(:,:,c,:),'all'), 'both');
     cropped_filter(:,:,c,:) = filter_padded(mix:mix+rf_size-1,miy:miy+rf_size-1, c, :);
 end

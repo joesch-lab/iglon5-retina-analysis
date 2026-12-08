@@ -7,7 +7,7 @@ Analysis code for the *Iglon5* retina study: calcium imaging of retinal ganglion
 statistics and the source-data tables from the aggregated datasets, and contains the MATLAB code that builds those
 datasets from the processed recordings.
 
-> **Paper:** TODO (citation and DOI) · **Data:** TODO (Zenodo DOI) · **Code release:** TODO
+> **Paper:** TODO (citation and DOI) · **Data:** TODO (ISTA drive DOI) · **Code release:** https://github.com/joesch-lab/iglon5-retina-analysis.
 
 ## Info
 The following repository contains scripts for the morphology/physiology analysis of Iglon5 ko mutant retina and ... Bla bla bla and cite Martina repository for the rest of the code.

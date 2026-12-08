@@ -488,7 +488,6 @@ mapping.shiftY = -mapping.scale*camShiftY + stimShiftY;
 end
 
 %Learn the mapping by regressing on the rf positions of a few good cells
-%TODO: integrate if rfs already exist in dataset
 %S.t. stimX = scale * centroidX + shiftX ... visavis Y
 function mapping = learn_stim2cam_mapping(centroids, rfs)
 x_fit = fitlm(centroids(:,1), rfs(:,1));

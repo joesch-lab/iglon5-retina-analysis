@@ -41,7 +41,7 @@ miy = rf_pos(2);
 
 
 for c = 1:size(filter_n, 3)
-    %TODO: maybe pad with mean of each latency
+    
     filter_padded = padarray(filter_n, [floor(rf_size/2), floor(rf_size/2)],mean(filter_n(:,:,c,:),'all'), 'both');
     cropped_filter(:,:,c,:) = filter_padded(mix:mix+rf_size-1,miy:miy+rf_size-1, c, :);
 end

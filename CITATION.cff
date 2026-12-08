@@ -2,12 +2,75 @@ cff-version: 1.2.0
 message: "If you use this code, please cite it together with the paper it accompanies and cite the pipeline paper below."
 title: "iglon5-retina-analysis: analysis code for the Iglon5 retina study"
 type: software
-# TODO before release: add all authors, the paper reference (preferred-citation), the version and the Zenodo DOI.
+# TODO before release: add the journal, year and DOI of the paper (preferred-citation), the version and the Zenodo DOI.
 authors:
   - family-names: Quiroli
     given-names: Eleonora
-repository-code: "https://github.com/elequiroli/iglon5-retina-analysis"
+    affiliation: "Institute of Science and Technology Austria"
+repository-code: "https://github.com/joesch-lab/iglon5-retina-analysis"
 license: MIT
+
+preferred-citation:
+  type: article
+  title: "A Compact Surface Proteomic Code for Neuronal Identity and Retinal Connectivity"
+  authors:
+    - family-names: Cavallini
+      given-names: Martina
+      affiliation: "University of California, Los Angeles"
+    - family-names: Quiroli
+      given-names: Eleonora
+      affiliation: "Institute of Science and Technology Austria"
+    - family-names: Skarlatou
+      given-names: Sophie
+      affiliation: "University of California, Los Angeles"
+    - family-names: Masson
+      given-names: Tomas
+      affiliation: "Institute of Science and Technology Austria"
+    - family-names: Li
+      given-names: Menglin
+      affiliation: "University of California, Los Angeles"
+    - family-names: Sha
+      given-names: Jihui
+      affiliation: "University of California, Los Angeles"
+    - family-names: Koppensteiner
+      given-names: Peter
+      affiliation: "Institute of Science and Technology Austria"
+    - family-names: Gao
+      given-names: Juanzi
+      affiliation: "University of California, Los Angeles"
+    - family-names: Ibrahim
+      given-names: Diana
+      affiliation: "University of California, Los Angeles"
+    - family-names: Chu
+      given-names: Nathan
+      affiliation: "University of California, Los Angeles"
+    - family-names: Gupta
+      given-names: Divyansh
+      affiliation: "Institute of Science and Technology Austria"
+    - family-names: Sapinoso
+      given-names: Hannah
+      affiliation: "University of California, Los Angeles"
+    - family-names: Ibargüen
+      given-names: Sophia
+      affiliation: "University of California, Los Angeles"
+    - family-names: Shuster
+      given-names: S. Andrew
+      affiliation: "Stanford University"
+    - family-names: Li
+      given-names: Jiefu
+      affiliation: "Janelia Research Campus, Howard Hughes Medical Institute"
+    - family-names: Luo
+      given-names: Liqun
+      affiliation: "Stanford University"
+    - family-names: Wohlschlegel
+      given-names: James
+      affiliation: "University of California, Los Angeles"
+    - family-names: Joesch
+      given-names: Maximilian
+      affiliation: "Institute of Science and Technology Austria"
+    - family-names: Peng
+      given-names: Yi-Rong
+      affiliation: "University of California, Los Angeles"
 
 
 references:
