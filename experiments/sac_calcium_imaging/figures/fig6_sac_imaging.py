@@ -1,16 +1,15 @@
-"""Figure 6 c-i: receptive fields and chirp responses of ON SACs, WT vs Iglon5 KO.
+"""Figure 6 b-g: receptive fields and chirp responses of ON SACs, WT vs Iglon5 KO.
 
-c: average spatial RF of ON SACs; radial RF profile per cell and mean
-d: RF centre size (gaussian-fit centre mask), one point per cell
-e: chirp responses (normalised), one row per cell, sorted by the response at 20-25 s
-f: average normalised chirp response, mean +- SEM across retinas
-g: peak of the first ON response (dF/F), one point per cell, coloured by retina
-h, i: mean normalised response in 4 bins of the amplitude- and frequency-modulated chirp, mean +- SEM across retinas
+b: average spatial RF of ON SACs; radial RF profile per cell and mean
+c: RF centre size (gaussian-fit centre mask), one point per cell
+d: chirp responses (normalised), one row per cell, sorted by the response at 20-25 s
+e: average normalised chirp response, mean +- SEM across retinas
+f, g: mean normalised response in 4 bins of the amplitude- and frequency-modulated chirp, mean +- SEM across retinas
 
-c-d: ON SACs with RF SNR > 15 dB.
-e: ON SACs with RF SNR > 15 dB and chirp quality index > 0.4.  f-i: same, retinas with >= 5 such cells.
-Statistics: d linear mixed model, centre size ~ genotype + (1 | FOV), REML, t-test with residual DF
-(as MATLAB fitlme); g-i Wilcoxon rank-sum on retina means, h-i Benjamini-Hochberg within each epoch.
+b-c: ON SACs with RF SNR > 15 dB.
+d: ON SACs with RF SNR > 15 dB and chirp quality index > 0.4.  e-g: same, retinas with >= 5 such cells.
+Statistics: c linear mixed model, centre size ~ genotype + (1 | FOV), REML, t-test with residual DF
+(as MATLAB fitlme); f-g Wilcoxon rank-sum on retina means, Benjamini-Hochberg within each epoch.
 """
 import sys
 from pathlib import Path
@@ -155,34 +154,7 @@ def plot_chirp(norm, heat_rows, use_rows, cells, stim):
     return fig
 
 
-# ---------------------------------------------------------------------------- g, h, i
-
-def plot_peak(feat, p):
-    fig, ax = plt.subplots(figsize=(1.6, 1.9))
-    rng = np.random.default_rng(0)
-    for k, g in enumerate(style.GENOTYPES):
-        sub = feat[feat["genotype"] == g]
-        ax.boxplot([sub["peak_on1"]], positions=[k], widths=0.5, showfliers=False, patch_artist=True,
-                   boxprops=dict(facecolor="none", edgecolor="0.4", lw=0.8), medianprops=dict(color="0.4"),
-                   whiskerprops=dict(color="0.4", lw=0.8), capprops=dict(color="0.4", lw=0.8))
-        retinas = sub["retina_id"].unique()
-        for j, r in enumerate(retinas):           # shades of the genotype colour, one per retina
-            shade = 0.35 + 0.65 * (j + 1) / len(retinas)
-            base = np.array([0, 0, 0]) if g == "WT" else np.array([144, 0, 0]) / 255
-            col = base * shade + (0.15 * (1 - j / max(len(retinas) - 1, 1)) if g == "WT" else 0)
-            y = sub.loc[sub["retina_id"] == r, "peak_on1"]
-            ax.scatter(k + rng.uniform(-0.15, 0.15, len(y)), y, s=5, color=np.clip(col, 0, 1), alpha=0.7,
-                       linewidths=0, zorder=3)
-    ax.set_xticks([0, 1], style.GENOTYPES)
-    for tick, g in zip(ax.get_xticklabels(), style.GENOTYPES):
-        tick.set_color(style.COLORS[g])
-    ax.set_xlim(-0.6, 1.6)
-    ax.set_ylim(0, 6.5)
-    ax.set_ylabel("Peak 1 response (dF/F)")
-    ax.plot([0, 1], [6.1, 6.1], color="k", lw=0.8)
-    ax.text(0.5, 6.15, style.stars(p), ha="center", va="bottom")
-    return fig
-
+# ---------------------------------------------------------------------------- f, g
 
 def plot_bins(retina_bins, q, labels, xlabel, title):
     fig, ax = plt.subplots(figsize=(1.8, 1.9))
@@ -211,14 +183,14 @@ def main():
     config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     rows_stats = []
 
-    # c, d: ON SACs with a good RF
+    # b, c: ON SACs with a good RF
     on_rf = A.good_rf(cells) & cells["is_on"]
     spatial, profiles = {}, {}
     for g in style.GENOTYPES:
         m = (on_rf & (cells["genotype"] == g)).to_numpy()
         spatial[g] = maps["rf_spatial"][m].astype(float)
         profiles[g], r_px = A.radial_profiles(spatial[g])
-    plot_rf(spatial, profiles, r_px * A.PIXEL_UM).savefig(config.OUTPUT_DIR / "fig6c_average_rf.pdf")
+    plot_rf(spatial, profiles, r_px * A.PIXEL_UM).savefig(config.OUTPUT_DIR / "fig6b_average_rf.pdf")
 
     d = cells[on_rf & np.isfinite(cells["centre_px"])].copy()
     d["centre_mm2"] = d["centre_px"] * (A.PIXEL_UM / 1000) ** 2
@@ -227,38 +199,36 @@ def main():
     df_resid = len(d) - 2
     tval = lmm.params[name] / lmm.bse[name]
     p_lmm = 2 * t_dist.sf(abs(tval), df_resid)
-    rows_stats.append({"panel": "6d", "comparison": "RF centre size (mm2), ON SACs",
+    rows_stats.append({"panel": "6c", "comparison": "RF centre size (mm2), ON SACs",
                        "test": "LMM centre ~ genotype + (1|FOV), REML; t-test, residual DF",
                        "n": (f"WT {(d.genotype == 'WT').sum()} cells / {d[d.genotype == 'WT'].rec_id.nunique()} FOVs, "
                              f"KO {(d.genotype == 'KO').sum()} cells / {d[d.genotype == 'KO'].rec_id.nunique()} FOVs"),
                        "WT": d.loc[d.genotype == "WT", "centre_mm2"].mean(), "KO": d.loc[d.genotype == "KO", "centre_mm2"].mean(),
                        "statistic": tval, "p": p_lmm, "q_FDR": np.nan})
-    plot_centre(d, p_lmm).savefig(config.OUTPUT_DIR / "fig6d_centre_size.pdf")
+    plot_centre(d, p_lmm).savefig(config.OUTPUT_DIR / "fig6c_centre_size.pdf")
 
-    # e-i: chirp, ON SACs with a good RF and QI > 0.4
+    # d-g: chirp, ON SACs with a good RF and QI > 0.4
     qi = A.quality_index(maps["chirp_rep"])
-    raw = A.lag_corrected(cells, fovs, maps["chirp_rep"].astype(float).mean(axis=2))
     norm = A.lag_corrected(cells, fovs, maps["chirp_norm"].astype(float))
     sel = on_rf & (qi > A.QI_THR)
     use = A.retinas_with_min_cells(cells, sel)
     heat_rows = {g: np.flatnonzero(sel & (cells["genotype"] == g)) for g in style.GENOTYPES}
     use_rows = {g: np.flatnonzero(use & (cells["genotype"] == g)) for g in style.GENOTYPES}
-    plot_chirp(norm, heat_rows, use_rows, cells, stim).savefig(config.OUTPUT_DIR / "fig6ef_chirp.pdf")
+    plot_chirp(norm, heat_rows, use_rows, cells, stim).savefig(config.OUTPUT_DIR / "fig6de_chirp.pdf")
 
     u = np.flatnonzero(use)
     feat = cells.iloc[u][["genotype", "retina_id", "rec_id"]].reset_index(drop=True)
     feat["qi"] = qi[u]
-    feat["peak_on1"] = [A.peak(raw[i], A.EPOCH_ON1) for i in u]
     amp = np.array([A.bin_means(norm[i], A.EPOCH_AMP) for i in u])
     freq = np.array([A.bin_means(norm[i], A.EPOCH_FREQ) for i in u])
     for b in range(A.N_BINS):
         feat[f"amp_bin{b + 1}"] = amp[:, b]
         feat[f"freq_bin{b + 1}"] = freq[:, b]
-    feat.to_csv(config.OUTPUT_DIR / "fig6gi_source_data.csv", index=False)
+    feat.to_csv(config.OUTPUT_DIR / "fig6fg_source_data.csv", index=False)
 
-    value_cols = ["peak_on1"] + [f"{e}_bin{b + 1}" for e in ("amp", "freq") for b in range(A.N_BINS)]
+    value_cols = [f"{e}_bin{b + 1}" for e in ("amp", "freq") for b in range(A.N_BINS)]
     ret = A.retina_means(feat, value_cols)
-    ret.to_csv(config.OUTPUT_DIR / "fig6gi_retina_means.csv", index=False)
+    ret.to_csv(config.OUTPUT_DIR / "fig6fg_retina_means.csv", index=False)
     n_ret = ret.groupby("genotype").size()
     n_txt = f"WT {n_ret['WT']} retinas ({(feat.genotype == 'WT').sum()} cells), KO {n_ret['KO']} retinas ({(feat.genotype == 'KO').sum()} cells)"
 
@@ -267,14 +237,9 @@ def main():
         r = A.ranksum(wt, ko)
         return r, wt.mean(), ko.mean()
 
-    r, mwt, mko = test("peak_on1")
-    rows_stats.append({"panel": "6g", "comparison": "peak 1 response (dF/F)", "test": "Wilcoxon rank-sum, retina means",
-                       "n": n_txt, "WT": mwt, "KO": mko, "statistic": r.statistic, "p": r.pvalue, "q_FDR": np.nan})
-    plot_peak(feat, r.pvalue).savefig(config.OUTPUT_DIR / "fig6g_peak1.pdf")
-
     for panel, epoch, labels, xlabel, title, fname in [
-            ("6h", "amp", AMP_LABELS, "Contrast (%)", "Amplitude modulation", "fig6h_amplitude.pdf"),
-            ("6i", "freq", FREQ_LABELS, "Frequency (Hz)", "Frequency modulation", "fig6i_frequency.pdf")]:
+            ("6f", "amp", AMP_LABELS, "Contrast (%)", "Amplitude modulation", "fig6f_amplitude.pdf"),
+            ("6g", "freq", FREQ_LABELS, "Frequency (Hz)", "Frequency modulation", "fig6g_frequency.pdf")]:
         res = [test(f"{epoch}_bin{b + 1}") for b in range(A.N_BINS)]
         q = A.fdr_bh([r.pvalue for r, _, _ in res])
         for b, ((r, mwt, mko), qb) in enumerate(zip(res, q)):
@@ -286,7 +251,7 @@ def main():
         plot_bins(retina_bins, q, labels, xlabel, title).savefig(config.OUTPUT_DIR / fname)
 
     pd.DataFrame({"genotype": d["genotype"], "rec_id": d["rec_id"], "retina_id": d["retina_id"],
-                  "centre_mm2": d["centre_mm2"]}).to_csv(config.OUTPUT_DIR / "fig6d_source_data.csv", index=False)
+                  "centre_mm2": d["centre_mm2"]}).to_csv(config.OUTPUT_DIR / "fig6c_source_data.csv", index=False)
     stats = pd.DataFrame(rows_stats)
     stats.to_csv(config.OUTPUT_DIR / "fig6_stats.csv", index=False)
     with pd.option_context("display.width", 200, "display.max_colwidth", 60):

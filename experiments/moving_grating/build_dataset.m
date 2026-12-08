@@ -1,6 +1,6 @@
 % build_dataset.m
 %
-% Moving gratings at 4 speeds (Figure 6a): export all imaged RGCs (Thy1-jRGECO1a)
+% Moving gratings at 4 speeds (Figure 6 i-j): export all imaged RGCs (Thy1-jRGECO1a)
 % to data/moving_grating_dataset/moving_grating.mat.
 %
 % Input (not in the repository): wt_/ko_grating_data_max_prefnull_dff.mat made by
@@ -74,7 +74,7 @@ stimulus.directions_deg = 0:30:330;
 stimulus.frame_rate_hz = params_src.fs;
 
 info = struct();
-info.description = ['Moving gratings, 4 speeds, 12 directions (Figure 6a). Thy1-jRGECO1a RGCs, Iglon5 WT and KO. ' ...
+info.description = ['Moving gratings, 4 speeds, 12 directions (Figure 6 i-j). Thy1-jRGECO1a RGCs, Iglon5 WT and KO. ' ...
     'One row of "cells" per ROI; maps.mean_resp has the same rows.'];
 info.source = in_dir;
 info.cells = ['genotype, fov_id (recording), retina_id (mouse_eye); per speed tag (0p5, 1, 2, 4 cyc/s): dsi_* ' ...

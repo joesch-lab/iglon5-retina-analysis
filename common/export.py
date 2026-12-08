@@ -1,7 +1,7 @@
 """Output routing: every file lands in output/<figure>/ according to its name.
 
 Figure scripts keep writing ``config.OUTPUT_DIR / "fig4p_centre_size_ONOFF.pdf"``; the router turns that into
-``output/fig4/fig4p_centre_size_ONOFF.pdf``. A name starts with the figure it belongs to (``fig4``, ``fig6a``,
+``output/fig4/fig4p_centre_size_ONOFF.pdf``. A name starts with the figure it belongs to (``fig4``, ``fig6i``,
 ``ed11b``, ...). Files that serve several figures (no figure prefix) go to ``output/shared/``.
 """
 import re

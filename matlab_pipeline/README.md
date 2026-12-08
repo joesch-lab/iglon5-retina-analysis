@@ -73,10 +73,14 @@ from the fit), the Gaussian models `Gaussian_Rot_center*`, `Gaussian_Sum_Rot_cen
 `compute_chirp_clustering.m` (PCA + GMM of the chirp responses), `chirp_waveform.mat` (chirp stimulus),
 
 
-### `direction_selectivity_speeds_analysis/` — gratings (Fig. 6a)
+### `direction_selectivity_speeds_analysis/` — gratings (Fig. 6 h–j)
 
-`group_data_grating_dff.m` **S** (DSI at each grating speed on raw dF/F, one file per genotype) and
-`compare_grating_one_speed_selected.m` **S** (selects the DS cells at one reference speed and follows that cohort across speeds).
+`group_data_grating_dff.m` **S** (DSI at each grating speed on raw dF/F, one file per genotype),
+`compare_grating_one_speed_selected.m` **S** (selects the DS cells at one reference speed and follows that cohort across
+speeds; the version behind the earlier Fig. 6a), `final_grating_one_speed_selected.m` **S** (the published Fig. 6 i–j:
+DSI per retina, exact permutation test on retina means, hierarchical bootstrap ΔDSI, retina-level mixed model) and
+`plot_grating_example_representative.m` **S** (picks a representative WT and KO DSGC and plots their PD / ND traces at
+every speed: Fig. 6h; reloads the single trials from the `ds_*.mat` of the two recordings).
 
 ### `SACs analysis/` — SAC imaging (Fig. 6)
 
@@ -101,6 +105,7 @@ a script (search the folder for `<`), and put the folder with its subfolders on 
 | Placeholder | Meaning |
 |---|---|
 | `<DATA_ROOT>` | folder with the processed recordings and the intermediate `.mat` files; the sub-folder names of the original data folder were kept (`thy1jrgeco8.5/`, `thyjrgeco8.5_iglon5_hom/`, `SACs_data/`, `gratings_speed_analysis/`, `aligned_dataset/`, `gabazine experiment/`, ...) |
+| `<OUTPUT_DIR>` | folder where a script writes its figures and statistics (`direction_selectivity_speeds_analysis/final_grating_one_speed_selected.m`, `plot_grating_example_representative.m`) |
 | `<RAW_DATA_ROOT>` | raw recordings (only in comments of `DataGathering`, `SyncTimingDAQ`) |
 | `<REPO_ROOT>` | local clones of code repositories (`addpath` lines; several scripts still add `analysis_retina_from_Div`, an older clone of the lab repository, but no function from it is used here) |
 | `<PTB_PATH>`, `<RETINA_PTB_PATH>` | Psychtoolbox and the stimulus repository `retina-ptb` (`regenerate_stimulus`) |

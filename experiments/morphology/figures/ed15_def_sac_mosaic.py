@@ -1,4 +1,4 @@
-"""Extended Data Figure 9 i-k: SAC mosaic in GCL and INL (ChAT whole-mount staining, cellpose).
+"""Extended Data Figure 15 d-f: SAC mosaic in GCL and INL (ChAT whole-mount staining, cellpose).
 
 i: soma density, j: soma diameter (equivalent diameter, mean per FOV), k: VDRI.
 Two FOVs per retina are averaged; one point per retina.
@@ -17,9 +17,9 @@ from common import style  # noqa: E402
 
 LAYERS = ["GCL", "INL"]
 METRICS = [
-    ("ED9i", "density_cells_per_mm2", "Density (cells/mm$^2$)", (0, 1900)),
-    ("ED9j", "diameter_um", "Diameter (µm)", (0, 13)),
-    ("ED9k", "vdri", "VDRI", (0, 6.5)),
+    ("ED15d", "density_cells_per_mm2", "Density (cells/mm$^2$)", (0, 1900)),
+    ("ED15e", "diameter_um", "Diameter (µm)", (0, 13)),
+    ("ED15f", "vdri", "VDRI", (0, 6.5)),
 ]
 
 
@@ -45,10 +45,10 @@ def main():
     fig.tight_layout()
 
     config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    fig.savefig(config.OUTPUT_DIR / "ed9ijk_sac_mosaic.pdf")
+    fig.savefig(config.OUTPUT_DIR / "ed15def_sac_mosaic.pdf")
     stats = pd.DataFrame(rows)
-    stats.to_csv(config.OUTPUT_DIR / "ed9ijk_stats.csv", index=False)
-    retina.to_csv(config.OUTPUT_DIR / "ed9ijk_source_data.csv", index=False)
+    stats.to_csv(config.OUTPUT_DIR / "ed15def_stats.csv", index=False)
+    retina.to_csv(config.OUTPUT_DIR / "ed15def_source_data.csv", index=False)
     print(stats.to_string(index=False))
 
 

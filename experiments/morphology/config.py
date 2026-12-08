@@ -1,4 +1,4 @@
-"""Paths for the morphology panels (Figure 4k, Figure 5b, Extended Data Figure 9 i-n, Extended Data Figure 12 h-j)."""
+"""Paths for the morphology panels (Figure 4k, Figure 5b, Extended Data Figure 15 d-i, Extended Data Figure 12 h-j)."""
 import os
 from pathlib import Path
 

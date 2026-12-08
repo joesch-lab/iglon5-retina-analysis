@@ -1,6 +1,6 @@
 % build_dataset.m
 %
-% SAC calcium imaging (Figure 6 c-i): export all SACs of the grouped
+% SAC calcium imaging (Figure 6 b-g): export all SACs of the grouped
 % datasets to data/SACs_calcium_imaging/sac_imaging.mat.
 %
 % Input (not in the repository): wt_rf_grouped_data.mat / ko_rf_grouped_data.mat
@@ -93,7 +93,7 @@ stimulus.chirp_frame_rate_hz = 10;
 stimulus.chirp_waveform_rate_hz = 100;
 
 info = struct();
-info.description = ['SAC calcium imaging (ChAT-Cre, AAV NES-jRGECO1a; Figure 6 c-i). One row of "cells" per SAC ' ...
+info.description = ['SAC calcium imaging (ChAT-Cre, AAV NES-jRGECO1a; Figure 6 b-g). One row of "cells" per SAC ' ...
     '(after ROI de-duplication, clean_SACs_data.m); rows of "maps" are the same cells.'];
 info.source = in_dir;
 info.cells = ['genotype, rec_id (FOV), mouse_id, retina_side, retina_id (mouse_eye), x_pos/y_pos (ROI centroid, px), ' ...

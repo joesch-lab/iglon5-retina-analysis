@@ -49,18 +49,18 @@ figures. `IGLON5_DATA_DIR` and `IGLON5_OUTPUT_DIR` change the data and output fo
 |---|---|---|
 | Figure 4 | c, d, e, f, g, h, i, k, l+m, o, p, q, r | `rgc_calcium_imaging/chirp_clusters.py`, `rgc_calcium_imaging/fig4_direction_selectivity.py`, `morphology/fig4k_cart_jrgeco.py`, `rgc_calcium_imaging/receptive_fields.py` |
 | Figure 5 | b, e, f, g, h, i, j, k | `morphology/fig5b_sac_morphology.py`, `sac_patch_clamp/fig5_ef_bmi.py`, `sac_patch_clamp/fig5_gh_ramp.py`, `sac_patch_clamp/fig5_ijk_10hz.py` |
-| Figure 6 | a, c, d, e+f, g, h, i | `moving_grating/fig6a_dsi_speed.py`, `sac_calcium_imaging/fig6_sac_imaging.py` |
-| Extended Data Fig. 9 | i, j, k, m, n | `morphology/ed9_ijk_sac_mosaic.py`, `morphology/ed9_mn_sac_varicosities.py` |
+| Figure 6 | b, c, d+e, f, g, i, j | `sac_calcium_imaging/fig6_sac_imaging.py`, `moving_grating/fig6ij_dsi_temporal_frequency.py` |
 | Extended Data Fig. 10 | c, d, e, f | `rgc_calcium_imaging/chirp_clusters.py` |
 | Extended Data Fig. 11 | a, b, c, d, e, f, g, h, i, j, k, l, m, n, o | `rgc_calcium_imaging/ed11_direction_selectivity.py`, `rgc_calcium_imaging/dsgc_chirp.py` |
 | Extended Data Fig. 12 | a, b, c, d, e, h, i, j | `rgc_calcium_imaging/receptive_fields.py`, `morphology/ed12_hij_pcdh9_morphology.py` |
 | Extended Data Fig. 13 | a, b, d, e, f, g | `rgc_calcium_imaging/receptive_fields.py`, `rgc_calcium_imaging/ed13_spatiotemporal_rf.py` |
 | Extended Data Fig. 14 | a, b, c, d, e | `gabazine/ed14_gabazine.py` |
+| Extended Data Fig. 15 | d, e, f, h, i | `morphology/ed15_def_sac_mosaic.py`, `morphology/ed15_hi_sac_varicosities.py` |
 
 `figures/FIGURE_MAP.csv` lists every panel of the final figures: its content, script, output files and status (generated,
 schematic or image, or not produced here); `python figures/check_map.py` verifies it against `output/`.
-Not produced here: Figure 3, Extended Data Fig. 9 panels a–f and o–q, and the images, schematics and example
-reconstructions of the other figures (marked `not_data` in the map). Notes on the statistics and on choices that differ
+Not produced here: Figure 3, Extended Data Fig. 15 panels a and j–r, the example traces of Figure 6h, and the images,
+schematics and example reconstructions of the other figures (marked `not_data` in the map). Notes on the statistics and on choices that differ
 from the original MATLAB scripts are in `experiments/<experiment>/README.md`.
 
 ## Data

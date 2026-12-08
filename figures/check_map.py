@@ -16,9 +16,9 @@ from common.paths import OUTPUT_ROOT
 
 MAP = Path(__file__).with_name("FIGURE_MAP.csv")
 # (first, last) panel of each figure that this repository is responsible for
-PANELS = {"fig4": ("a", "r"), "fig5": ("a", "k"), "fig6": ("a", "i"),
-          "ed9": ("g", "n"), "ed10": ("a", "f"), "ed11": ("a", "o"), "ed12": ("a", "j"), "ed13": ("a", "g"),
-          "ed14": ("a", "e")}
+PANELS = {"fig4": ("a", "r"), "fig5": ("a", "k"), "fig6": ("a", "j"),
+          "ed10": ("a", "f"), "ed11": ("a", "o"), "ed12": ("a", "j"), "ed13": ("a", "g"),
+          "ed14": ("a", "e"), "ed15": ("b", "i")}
 
 
 def main():

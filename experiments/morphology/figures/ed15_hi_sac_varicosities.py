@@ -1,4 +1,4 @@
-"""Extended Data Figure 9 m-n: SAC varicosities near (inner 1/3) and far (outer 2/3) from the soma.
+"""Extended Data Figure 15 h-i: SAC varicosities near (inner 1/3) and far (outer 2/3) from the soma.
 
 m: percentage of a cell's varicosities in each region; n: average varicosity area per cell and region.
 Distance is normalised to the most distal varicosity of each cell. One point per cell.
@@ -37,8 +37,8 @@ def main():
         n_varicosities=("area_um2", "size"), mean_area_um2=("area_um2", "mean"))
     cells["percentage"] = 100 * cells["n_varicosities"] / cells.groupby("cell_id")["n_varicosities"].transform("sum")
 
-    panels = [("ED9m", "percentage", "Percentage of varicosities", (0, 100)),
-              ("ED9n", "mean_area_um2", "Average varicosity area (µm$^2$)", (2.5, 4.5))]
+    panels = [("ED15h", "percentage", "Percentage of varicosities", (0, 100)),
+              ("ED15i", "mean_area_um2", "Average varicosity area (µm$^2$)", (2.5, 4.5))]
     fig, axes = plt.subplots(1, 2, figsize=(3.4, 1.8))
     rows = []
     for ax, (panel, col, label, ylim) in zip(axes, panels):
@@ -57,10 +57,10 @@ def main():
     fig.tight_layout()
 
     config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    fig.savefig(config.OUTPUT_DIR / "ed9mn_sac_varicosities.pdf")
+    fig.savefig(config.OUTPUT_DIR / "ed15hi_sac_varicosities.pdf")
     stats = pd.DataFrame(rows)
-    stats.to_csv(config.OUTPUT_DIR / "ed9mn_stats.csv", index=False)
-    cells.to_csv(config.OUTPUT_DIR / "ed9mn_source_data.csv", index=False)
+    stats.to_csv(config.OUTPUT_DIR / "ed15hi_stats.csv", index=False)
+    cells.to_csv(config.OUTPUT_DIR / "ed15hi_source_data.csv", index=False)
     print(stats.to_string(index=False))
 
 

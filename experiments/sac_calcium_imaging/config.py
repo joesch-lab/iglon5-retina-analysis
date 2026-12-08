@@ -1,4 +1,4 @@
-"""Paths for the SAC calcium imaging panels (Figure 6 c-i)."""
+"""Paths for the SAC calcium imaging panels (Figure 6 b-g)."""
 
 from common.export import FigureOutput
 from common.paths import DATA_ROOT, OUTPUT_ROOT

@@ -1,4 +1,4 @@
-"""Cell selection, RF and chirp measures for the SAC imaging data (Figure 6 c-i).
+"""Cell selection, RF and chirp measures for the SAC imaging data (Figure 6 b-g).
 
 Ported from retina_analysis_Matlab/SACs analysis (compare_SAcs_RFs.m, compare_SAcs_chirp.m,
 compute_radial_profile_rf.m). MATLAB indices in comments are 1-based; the code is 0-based.
@@ -15,8 +15,7 @@ MIN_CELLS_PER_RETINA = 5
 PIXEL_UM = 10
 RADIUS_PX = 40
 
-# chirp epochs (10 Hz frames); MATLAB 20:32, 80:164, 180:262
-EPOCH_ON1 = slice(19, 32)
+# chirp epochs (10 Hz frames); MATLAB 80:164, 180:262
 EPOCH_AMP = slice(79, 164)
 EPOCH_FREQ = slice(179, 262)
 N_BINS = 4
@@ -99,11 +98,6 @@ def bin_means(trace, epoch, n_bins=N_BINS):
     seg = trace[epoch]
     edges = matlab_round(np.linspace(1, len(seg) + 1, n_bins + 1)) - 1
     return np.array([np.nanmean(seg[edges[b]:edges[b + 1]]) for b in range(n_bins)])
-
-
-def peak(trace, epoch):
-    """95th percentile in the window (MATLAB prctile, NaN ignored)."""
-    return np.nanpercentile(trace[epoch], 95, method="hazen")
 
 
 # ---------------------------------------------------------------------------- statistics

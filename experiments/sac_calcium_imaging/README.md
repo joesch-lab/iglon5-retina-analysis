@@ -1,23 +1,24 @@
-# SAC calcium imaging (Figure 6 c–i)
+# SAC calcium imaging (Figure 6 b–g)
 
 Calcium imaging of starburst amacrine cells (ChAT-IRES-Cre; AAV2-CAG.Flex.NES-jRGECO1a; *Iglon5* WT or KO).
 Receptive fields from checkerboard noise (10 µm pixels), responses to the chirp stimulus (10 Hz frames).
 
 | Panel | What | Cells | Statistics |
 |---|---|---|---|
-| c | Average spatial RF of ON SACs; radial RF profile per cell (grey) and mean | ON SACs, RF SNR > 15 dB: WT 166, KO 132 | — |
-| d | RF centre size (gaussian-fit centre mask) | same | LMM centre ~ genotype + (1 \| FOV), REML, t-test (residual DF) |
-| e | Normalised chirp responses, sorted by the response at 20–25 s | + chirp QI > 0.4: WT 54, KO 58 | — |
-| f | Average normalised chirp response, mean ± SEM across retinas | + retinas with ≥ 5 cells: WT 49 cells / 5 retinas, KO 58 / 3 | — |
-| g | Peak of the first ON response (95th percentile, 2–3.2 s, dF/F) | same as f | Wilcoxon rank-sum on retina means |
-| h | Amplitude-modulated chirp: mean normalised response in 4 bins | same as f | rank-sum on retina means per bin, BH FDR over the 4 bins |
-| i | Frequency-modulated chirp: same | same as f | same |
+| b | Average spatial RF of ON SACs; radial RF profile per cell (grey) and mean | ON SACs, RF SNR > 15 dB: WT 166, KO 132 | — |
+| c | RF centre size (gaussian-fit centre mask) | same | LMM centre ~ genotype + (1 \| FOV), REML, t-test (residual DF) |
+| d | Normalised chirp responses, sorted by the response at 20–25 s | + chirp QI > 0.4: WT 54, KO 58 | — |
+| e | Average normalised chirp response, mean ± SEM across retinas | + retinas with ≥ 5 cells: WT 49 cells / 5 retinas, KO 58 / 3 | — |
+| f | Amplitude-modulated chirp: mean normalised response in 4 bins | same as e | rank-sum on retina means per bin, BH FDR over the 4 bins |
+| g | Frequency-modulated chirp: same | same as e | same |
 
-Panel a (DSI vs grating speed) uses RGC data and panel b is images; they are not made here.
+Panel a is a schematic with images and panel h shows example traces; they are not made here. Panels i–j (DSI vs grating
+temporal frequency) use RGC data and are made in `experiments/moving_grating/`. The peak-1 panel of the earlier version
+of the figure was removed, together with its code.
 
 Script: `figures/fig6_sac_imaging.py`. Outputs go to `output/fig6/`: one PDF per panel (group), `fig6_stats.csv`
-(n, group means, statistic, p, q) and source data (`fig6d_source_data.csv`, `fig6gi_source_data.csv` per cell,
-`fig6gi_retina_means.csv`).
+(n, group means, statistic, p, q) and source data (`fig6c_source_data.csv`, `fig6fg_source_data.csv` per cell,
+`fig6fg_retina_means.csv`).
 
 ## Running
 

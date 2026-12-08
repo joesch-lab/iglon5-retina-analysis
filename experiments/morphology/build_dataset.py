@@ -1,8 +1,8 @@
 """Export the SAC mosaic and varicosity measurements from the original pickles to CSV.
 
 Writes to data/morphology-data/csv-files/:
-  sac-mosaic-fov.csv     one row per field of view (Extended Data Fig 9 i-k)
-  sac-varicosities.csv   one row per detected varicosity (Extended Data Fig 9 m-n)
+  sac-mosaic-fov.csv     one row per field of view (Extended Data Fig 15 d-f)
+  sac-varicosities.csv   one row per detected varicosity (Extended Data Fig 15 h-i)
 
 The other CSVs in that folder (SNT reconstructions, CART counts) are used as they are.
 """

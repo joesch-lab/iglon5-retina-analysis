@@ -1,4 +1,4 @@
-"""Paths for the moving grating panel (Figure 6a)."""
+"""Paths for the moving grating panel (Figure 6 i-j)."""
 
 from common.export import FigureOutput
 from common.paths import DATA_ROOT, OUTPUT_ROOT
