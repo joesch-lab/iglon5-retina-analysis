@@ -21,8 +21,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Scope: this licence covers the code written for this repository (common/,
-experiments/, figures/, matlab_pipeline/retina_analysis_Matlab/). The files in
-matlab_pipeline/joesch-lab_retina-analysis/ are copies of the Joesch lab
-pipeline (https://github.com/joesch-lab/retina-analysis) and remain under the
-terms of that repository. The data deposited with the paper are licensed
+experiments/, figures/, matlab_pipeline/retina_analysis_Matlab/). The data deposited with the paper are licensed
 separately (see data/README.md).
